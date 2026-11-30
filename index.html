@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Giá Vàng 9999 & Bạc Trực Tuyến + Công Cụ Tính Mua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --line: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --silver: #38bdf8;
+      --accent: #0284c7;
+      --buy: #4ade80;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button,
+    input,
+    select,
+    textarea,
+    table,
+    th,
+    td {
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap { max-width: 1480px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+
+    .topbar h1 { margin: 0 0 5px 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-ghost { background: #334155; color: #f8fafc; }
+    .btn-ghost:hover { background: #475569; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-gold { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .dot-silver { width: 10px; height: 10px; border-radius: 50%; background: var(--silver); display: inline-block; }
+    .dot-calc { width: 10px; height: 10px; border-radius: 50%; background: var(--buy); display: inline-block; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 1220px; background: var(--card-2); }
+    table.calc-table { min-width: 980px; }
+
+    thead tr.th-group th {
+      background: #162033;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid rgba(51, 65, 85, 0.7);
+      text-align: center;
+    }
+
+    thead tr.th-group th:first-child,
+    thead tr.th-group th:nth-child(2) { text-align: left; }
+
+    thead tr.th-sub th {
+      background: #111a2e;
+      color: #94a3b8;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid rgba(51, 65, 85, 0.5);
+      text-align: right;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      border-right: 1px solid rgba(51, 65, 85, 0.35);
+      font-size: 12.8px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    td.num { text-align: right; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(14, 165, 233, 0.06); }
+
+    .brand-tag { font-weight: 800; color: #7dd3fc; }
+    .prod-name { white-space: normal; min-width: 165px; color: #cbd5e1; }
+    .price-buy { font-weight: 800; color: var(--buy); }
+    .price-sell { font-weight: 800; color: var(--gold); }
+    .qty-highlight { font-weight: 800; color: #f8fafc; font-size: 13.5px; }
+    .combo-cell { white-space: normal; min-width: 220px; color: #e2e8f0; line-height: 1.45; }
+
+    .note-box { margin-top: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    /* === Công cụ tính mua từ số tiền tùy chọn === */
+    .calc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .calc-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .calc-amount-input {
+      font-size: 16px !important;
+      font-weight: 800;
+      color: var(--gold) !important;
+      padding: 10px 12px !important;
+    }
+
+    .metal-toggle {
+      display: inline-flex;
+      background: #162033;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .metal-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .metal-btn.active-gold {
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .metal-btn.active-silver {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--silver);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .chip-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .combo-badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* === Mobile Cards === */
+    .mobile-cards { display: none; }
+    .m-card {
+      background: var(--card-2);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .m-card:last-child { margin-bottom: 0; }
+    .m-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .m-brand { font-size: 15.5px; font-weight: 800; color: #7dd3fc; margin-bottom: 2px; }
+    .m-product { font-size: 12px; color: var(--muted); }
+    .m-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .m-tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .m-tier {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+    .m-tier.span-full {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .m-tier.span-full .m-tier-prices { display: flex; gap: 16px; flex-wrap: wrap; }
+    .m-tier-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      color: #bae6fd;
+    }
+    .m-tier.span-full .m-tier-badge { margin-bottom: 0; }
+    .m-tier-badge.mini-badge { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; }
+    .m-tier-badge.gold-badge { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+    .m-tier-badge.bulk-badge { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; }
+
+    .m-price-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 7px; }
+    .m-price-row:last-child { margin-bottom: 0; }
+    .m-tier.span-full .m-price-row { margin-bottom: 0; }
+    .m-lbl { font-size: 11px; color: var(--muted); }
+    .m-val-buy { font-size: 14px; font-weight: 800; color: var(--buy); }
+    .m-val-sell { font-size: 14px; font-weight: 800; color: var(--gold); }
+
+    .grid-config { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+    .edit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .brand-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .brand-card h4 { margin: 0 0 10px 0; font-size: 13.5px; color: #7dd3fc; }
+    .field { margin-bottom: 8px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .field input { width: 100%; }
+
+    @media (max-width: 1100px) {
+      .grid-config { grid-template-columns: 1fr; }
+      .edit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .topbar { padding: 14px; }
+      .topbar h1 { font-size: 16.5px; }
+      .controls { width: 100%; justify-content: space-between; }
+      .controls select, .controls button { flex: 1; text-align: center; }
+      .pill { width: 100%; justify-content: center; }
+      .panel { padding: 14px; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: block; }
+      .edit-grid { grid-template-columns: 1fr; }
+      .calc-group { min-width: 100%; }
+    }
+
+    @media (max-width: 360px) {
+      .m-tier-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Bảng Giá Vàng 9999 &amp; Bạc (0.1 Chỉ – 0.5 Chỉ – 1 Chỉ – 1 Lượng – 5 Lượng)</h1>
+        <div class="sub">
+          <b>Phú Quý</b> · <b>Bảo Tín Minh Châu</b> · <b>Bảo Tín Mạnh Hải</b> · <b>Huy Thanh Jewelry</b><br>
+          Cập nhật lần cuối: <span id="lastUpdated">--</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <span class="pill" id="countdownPill"><span class="live-dot"></span> Làm mới sau: <b id="countdownText">30s</b></span>
+        <select id="intervalSelect" title="Chu kỳ tự động cập nhật">
+          <option value="15">15 giây</option>
+          <option value="30" selected>30 giây</option>
+          <option value="60">60 giây</option>
+          <option value="300">5 phút</option>
+          <option value="0">Tắt tự động</option>
+        </select>
+        <button type="button" class="btn-primary" id="btnRefreshNow">Cập nhật ngay</button>
+      </div>
+    </div>
+
+    <!-- === BẢNG 1: VÀNG 9999 === -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title"><span class="dot-gold"></span> 1. Vàng 9999 (24K) — 0.1 Chỉ · 0.5 Chỉ · 1 Chỉ · 1 Lượng (10 Chỉ)</h2>
+        <span class="sub">Đơn vị: VNĐ (0.1 Chỉ = 1 Phân)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr class="th-group">
+              <th rowspan="2">Thương hiệu</th>
+              <th rowspan="2">Sản phẩm</th>
+              <th colspan="2">0.1 Chỉ (1 Phân)</th>
+              <th colspan="2">0.5 Chỉ</th>
+              <th colspan="2">1 Chỉ</th>
+              <th colspan="2">1 Lượng (10 Chỉ)</th>
+              <th rowspan="2">Nguồn</th>
+            </tr>
+            <tr class="th-sub">
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+            </tr>
+          </thead>
+          <tbody id="goldTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-cards" id="goldMobileCards"></div>
+    </div>
+
+    <!-- === BẢNG 2: BẠC TÍCH TRỮ === -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title"><span class="dot-silver"></span> 2. Bạc Tích Trữ — 0.1 Chỉ · 0.5 Chỉ · 1 Chỉ · 1 Lượng · 5 Lượng</h2>
+        <span class="sub">Đơn vị: VNĐ (1 Lượng = 10 Chỉ · 5 Lượng = 50 Chỉ)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr class="th-group">
+              <th rowspan="2">Thương hiệu</th>
+              <th rowspan="2">Sản phẩm bạc</th>
+              <th colspan="2">0.1 Chỉ</th>
+              <th colspan="2">0.5 Chỉ</th>
+              <th colspan="2">1 Chỉ</th>
+              <th colspan="2">1 Lượng (10 Chỉ)</th>
+              <th colspan="2">5 Lượng (50 Chỉ)</th>
+              <th rowspan="2">Nguồn</th>
+            </tr>
+            <tr class="th-sub">
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+              <th>Mua vào</th>
+              <th>Bán ra</th>
+            </tr>
+          </thead>
+          <tbody id="silverTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-cards" id="silverMobileCards"></div>
+    </div>
+
+    <!-- === BẢNG 3: CÔNG CỤ & BẢNG TÍNH SỐ TIỀN TÙY CHỌN === -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title"><span class="dot-calc"></span> 3. Công Cụ Tính Khối Lượng Mua Được Theo Số Tiền Tùy Chọn</h2>
+        <span class="sub">Tính theo <b>Giá Bán Ra</b> của từng thương hiệu (1 Lượng = 10 Chỉ = 100 mốc 0.1 Chỉ)</span>
+      </div>
+
+      <div class="calc-bar">
+        <div class="calc-group" style="flex: 0 0 auto; min-width: auto;">
+          <label>Chọn loại muốn mua</label>
+          <div class="metal-toggle">
+            <button type="button" class="metal-btn active-gold" id="btnCalcGold">Vàng 9999 (24K)</button>
+            <button type="button" class="metal-btn" id="btnCalcSilver">Bạc Tích Trữ</button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <label for="budgetInput">Nhập số tiền bạn có (VNĐ)</label>
+          <input type="text" inputmode="numeric" id="budgetInput" class="calc-amount-input" value="15.000.000" placeholder="Ví dụ: 15.000.000">
+        </div>
+
+        <div class="calc-group" style="flex: 1.4;">
+          <label>Chọn nhanh mức tiền</label>
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" data-amt="1500000">1,5 triệu</button>
+            <button type="button" class="chip-btn" data-amt="5000000">5 triệu</button>
+            <button type="button" class="chip-btn" data-amt="15000000">15 triệu</button>
+            <button type="button" class="chip-btn" data-amt="50000000">50 triệu</button>
+            <button type="button" class="chip-btn" data-amt="140000000">140 triệu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng tính trên Desktop -->
+      <div class="table-wrap">
+        <table class="calc-table">
+          <thead>
+            <tr class="th-group">
+              <th>Thương hiệu</th>
+              <th>Đơn giá Bán ra (1 Chỉ)</th>
+              <th>Đơn giá 0.1 Chỉ</th>
+              <th>Tổng số 0.1 Chỉ mua được</th>
+              <th>Tổng quy ra Chỉ</th>
+              <th>Tổng quy ra Lượng</th>
+              <th>Gợi ý chia chẵn theo sản phẩm</th>
+              <th>Tiền dư còn lại</th>
+            </tr>
+          </thead>
+          <tbody id="calcTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Thẻ tính trên Mobile -->
+      <div class="mobile-cards" id="calcMobileCards"></div>
+
+      <div class="note-box">
+        <b>Cách đọc kết quả:</b> Cột <b>Tổng số 0.1 Chỉ mua được</b> làm tròn xuống theo bội số nhỏ nhất <b>0.1 chỉ (1 phân)</b> để sát thực tế giao dịch tại quầy; phần tiền lẻ chưa đủ mua thêm 0.1 chỉ được hiển thị ở cột <b>Tiền dư còn lại</b>.
+      </div>
+    </div>
+
+    <!-- === CẤU HÌNH WORKER & CHỈNH TAY === -->
+    <div class="grid-config">
+      <div class="panel">
+        <h3 class="panel-title" style="margin-bottom: 10px;">Kết nối Cloudflare Worker / JSON Feed</h3>
+        <div class="field">
+          <label for="feedUrlInput">URL Worker tự động lấy giá (mở trang là tự kéo ngay)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="feedUrlInput" placeholder="https://giavang-api.ten-cua-ban.workers.dev">
+            <button type="button" class="btn-primary" id="btnSaveFeed">Lưu &amp; Kéo</button>
+          </div>
+        </div>
+        <div class="note-box" id="feedStatus">Trạng thái nguồn: Đang khởi tạo kết nối...</div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" style="margin-bottom: 10px;">Chỉnh tay đơn giá 1 Chỉ (Khi mất mạng / offline)</h3>
+        <div class="edit-grid" id="quickEditGrid"></div>
+        <div style="margin-top: 10px; display:flex; gap:8px;">
+          <button type="button" class="btn-primary" id="btnApplyPrices">Áp dụng &amp; Lưu</button>
+          <button type="button" class="btn-ghost" id="btnResetDefault">Khôi phục mặc định</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DÁN LINK CLOUDFLARE WORKER CỦA BẠN VÀO ĐÂY ĐỂ MỌI THIẾT BỊ MỞ WEB LÀ TỰ ĐỘNG CẬP NHẬT NGAY:
+    const DEFAULT_FEED_URL = "";
+
+    const STORAGE_KEY = "vn_gold_silver_tracker_v6";
+    const BRAND_KEYS = ["phuquy", "btmc", "btmh", "huythanh"];
+
+    const DEFAULT_STATE = {
+      feedUrl: DEFAULT_FEED_URL,
+      updatedAt: new Date().toLocaleString("vi-VN"),
+      calcMetal: "gold", // "gold" | "silver"
+      calcBudget: 15000000,
+      brands: {
+        phuquy: {
+          name: "Phú Quý",
+          goldName: "Nhẫn tròn / Vàng 999.9 Phú Quý",
+          goldUrl: "https://phuquy.com.vn/bang-gia/vang",
+          goldBuy1Chi: 12850000,
+          goldSell1Chi: 13250000,
+          silverName: "Bạc tích trữ Phú Quý",
+          silverUrl: "https://phuquy.com.vn/bang-gia/bac",
+          silverBuy1Chi: 137200,
+          silverSell1Chi: 141400
+        },
+        btmc: {
+          name: "Bảo Tín Minh Châu",
+          goldName: "Nhẫn tròn trơn / VRTL 999.9 BTMC",
+          goldUrl: "https://btmc.vn/",
+          goldBuy1Chi: 12900000,
+          goldSell1Chi: 13400000,
+          silverName: "Bạc miếng / Thỏi BTMC",
+          silverUrl: "https://btmc.vn/",
+          silverBuy1Chi: 145400,
+          silverSell1Chi: 149900
+        },
+        btmh: {
+          name: "Bảo Tín Mạnh Hải",
+          goldName: "Kim Gia Bảo 24K (999.9) BTMH",
+          goldUrl: "https://baotinmanhhai.vn/bang-gia-vang",
+          goldBuy1Chi: 12900000,
+          goldSell1Chi: 13400000,
+          silverName: "Ngân Gia Bảo / Bạc 999 BTMH",
+          silverUrl: "https://baotinmanhhai.vn/bang-gia-vang",
+          silverBuy1Chi: 152100,
+          silverSell1Chi: 156800
+        },
+        huythanh: {
+          name: "Huy Thanh Jewelry",
+          goldName: "Vàng 24K (999.9) / Ép vỉ Huy Thanh",
+          goldUrl: "https://www.huythanhjewelry.vn/",
+          goldBuy1Chi: 12950000,
+          goldSell1Chi: 13400000,
+          silverName: "Bạc tích trữ / Quà tặng Huy Thanh",
+          silverUrl: "https://www.huythanhjewelry.vn/",
+          silverBuy1Chi: 135000,
+          silverSell1Chi: 142000
+        }
+      }
+    };
+
+    let state = loadState();
+    let countdown = Number(document.getElementById("intervalSelect").value) || 30;
+    let timerId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const mergedBrands = {};
+        for (const k of BRAND_KEYS) {
+          mergedBrands[k] = { ...DEFAULT_STATE.brands[k], ...(parsed.brands?.[k] || {}) };
+        }
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          feedUrl: parsed.feedUrl || DEFAULT_FEED_URL,
+          brands: mergedBrands
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatVnd(num) {
+      const n = Number(num);
+      if (!Number.isFinite(n) || n < 0) return "—";
+      return Math.round(n).toLocaleString("vi-VN") + " đ";
+    }
+
+    function formatNumberClean(num, maxDigits = 2) {
+      return Number(num).toLocaleString("vi-VN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDigits
+      });
+    }
+
+    function parseBudgetDigits(str) {
+      const clean = String(str || "").replace(/[^\d]/g, "");
+      return clean ? Number(clean) : 0;
+    }
+
+    // Hàm tính toán quy đổi số tiền sang 0.1 chỉ, chỉ, lượng và chia chẵn
+    function calculatePurchase(budget, sellPrice1Chi, isSilver) {
+      const price1Chi = Number(sellPrice1Chi) || 0;
+      const price01Chi = price1Chi * 0.1;
+
+      if (budget <= 0 || price01Chi <= 0) {
+        return {
+          price1Chi,
+          price01Chi,
+          total01Chi: 0,
+          totalChi: 0,
+          totalLuong: 0,
+          comboBadgesHtml: '<span style="color:#94a3b8;">Chưa đủ mua 0.1 chỉ</span>',
+          remainder: Math.max(0, budget)
+        };
+      }
+
+      // Tổng số đơn vị 0.1 chỉ (1 phân) mua được (làm tròn xuống số nguyên phân)
+      const total01Chi = Math.floor(budget / price01Chi);
+      const totalChi = total01Chi / 10;
+      const totalLuong = total01Chi / 100;
+      const spent = total01Chi * price01Chi;
+      const remainder = Math.max(0, budget - spent);
+
+      // Chia chẵn từ quy cách lớn xuống nhỏ (tính theo đơn vị 0.1 chỉ)
+      let remUnits = total01Chi;
+      const badges = [];
+
+      if (isSilver) {
+        const qty5Luong = Math.floor(remUnits / 500);
+        if (qty5Luong > 0) { badges.push(`${qty5Luong} × 5 Lượng`); remUnits %= 500; }
+      }
+
+      const qty1Luong = Math.floor(remUnits / 100);
+      if (qty1Luong > 0) { badges.push(`${qty1Luong} × 1 Lượng`); remUnits %= 100; }
+
+      const qty1Chi = Math.floor(remUnits / 10);
+      if (qty1Chi > 0) { badges.push(`${qty1Chi} × 1 Chỉ`); remUnits %= 10; }
+
+      const qty05Chi = Math.floor(remUnits / 5);
+      if (qty05Chi > 0) { badges.push(`${qty05Chi} × 0.5 Chỉ`); remUnits %= 5; }
+
+      if (remUnits > 0) {
+        badges.push(`${remUnits} × 0.1 Chỉ`);
+      }
+
+      const comboBadgesHtml = badges.length
+        ? badges.map(b => `<span class="combo-badge">${b}</span>`).join(" ")
+        : '<span style="color:#94a3b8;">Chưa đủ mua 0.1 chỉ</span>';
+
+      return {
+        price1Chi,
+        price01Chi,
+        total01Chi,
+        totalChi,
+        totalLuong,
+        comboBadgesHtml,
+        remainder
+      };
+    }
+
+    function renderCalculator() {
+      const isSilver = state.calcMetal === "silver";
+      const budget = Number(state.calcBudget) || 0;
+
+      // Cập nhật trạng thái nút chọn Vàng / Bạc
+      const btnGold = document.getElementById("btnCalcGold");
+      const btnSilver = document.getElementById("btnCalcSilver");
+      btnGold.className = "metal-btn" + (!isSilver ? " active-gold" : "");
+      btnSilver.className = "metal-btn" + (isSilver ? " active-silver" : "");
+
+      const calcBody = document.getElementById("calcTableBody");
+      const calcMobile = document.getElementById("calcMobileCards");
+
+      calcBody.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        const unitSell = isSilver ? b.silverSell1Chi : b.goldSell1Chi;
+        const res = calculatePurchase(budget, unitSell, isSilver);
+
+        return `
+          <tr>
+            <td class="brand-tag">${b.name}</td>
+            <td class="num price-sell">${formatVnd(res.price1Chi)}</td>
+            <td class="num price-sell">${formatVnd(res.price01Chi)}</td>
+            <td class="num qty-highlight" style="color:#a7f3d0;">${formatNumberClean(res.total01Chi, 0)} phần (0.1 chỉ)</td>
+            <td class="num qty-highlight" style="color:#fbbf24;">${formatNumberClean(res.totalChi, 1)} chỉ</td>
+            <td class="num qty-highlight" style="color:#38bdf8;">${formatNumberClean(res.totalLuong, 3)} lượng</td>
+            <td class="combo-cell">${res.comboBadgesHtml}</td>
+            <td class="num price-buy">${formatVnd(res.remainder)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      calcMobile.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        const unitSell = isSilver ? b.silverSell1Chi : b.goldSell1Chi;
+        const res = calculatePurchase(budget, unitSell, isSilver);
+
+        return `
+          <div class="m-card">
+            <div class="m-card-top">
+              <div>
+                <div class="m-brand">${b.name}</div>
+                <div class="m-product">Giá bán: <b>${formatVnd(res.price1Chi)}</b>/chỉ · <b>${formatVnd(res.price01Chi)}</b>/0.1 chỉ</div>
+              </div>
+            </div>
+
+            <div class="m-tier-grid">
+              <div class="m-tier">
+                <span class="m-tier-badge mini-badge">Theo mốc 0.1 Chỉ</span>
+                <div class="m-price-row">
+                  <span class="m-lbl">Mua được</span>
+                  <span class="m-val-buy">${formatNumberClean(res.total01Chi, 0)} × 0.1 chỉ</span>
+                </div>
+              </div>
+
+              <div class="m-tier">
+                <span class="m-tier-badge gold-badge">Quy ra Chỉ / Lượng</span>
+                <div class="m-price-row">
+                  <span class="m-lbl">Tổng khối lượng</span>
+                  <span class="m-val-sell">${formatNumberClean(res.totalChi, 1)} chỉ (${formatNumberClean(res.totalLuong, 2)} lượng)</span>
+                </div>
+              </div>
+
+              <div class="m-tier span-full">
+                <div style="width:100%;">
+                  <div class="m-lbl" style="margin-bottom:5px;">Gợi ý chia chẵn khi mua:</div>
+                  <div>${res.comboBadgesHtml}</div>
+                  <div class="m-lbl" style="margin-top:8px;">Tiền dư còn lại: <b style="color:#4ade80;">${formatVnd(res.remainder)}</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildGoldMobileCardHtml(brandName, productName, refUrl, buy1, sell1) {
+      return `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div>
+              <div class="m-brand">${brandName}</div>
+              <div class="m-product">${productName}</div>
+            </div>
+            <a class="m-link" href="${refUrl}" target="_blank" rel="noopener">Xem trang ↗</a>
+          </div>
+          <div class="m-tier-grid">
+            <div class="m-tier">
+              <span class="m-tier-badge mini-badge">0.1 Chỉ (1 Phân)</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 0.1)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 0.1)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge">0.5 Chỉ</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 0.5)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 0.5)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge gold-badge">1 Chỉ</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge bulk-badge">1 Lượng (10 Chỉ)</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 10)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 10)}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSilverMobileCardHtml(brandName, productName, refUrl, buy1, sell1) {
+      return `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div>
+              <div class="m-brand">${brandName}</div>
+              <div class="m-product">${productName}</div>
+            </div>
+            <a class="m-link" href="${refUrl}" target="_blank" rel="noopener">Xem trang ↗</a>
+          </div>
+          <div class="m-tier-grid">
+            <div class="m-tier">
+              <span class="m-tier-badge mini-badge">0.1 Chỉ</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 0.1)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 0.1)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge">0.5 Chỉ</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 0.5)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 0.5)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge gold-badge">1 Chỉ</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1)}</span></div>
+            </div>
+            <div class="m-tier">
+              <span class="m-tier-badge bulk-badge">1 Lượng (10 Chỉ)</span>
+              <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 10)}</span></div>
+              <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 10)}</span></div>
+            </div>
+            <div class="m-tier span-full">
+              <span class="m-tier-badge bulk-badge">5 Lượng (50 Chỉ)</span>
+              <div class="m-tier-prices">
+                <div class="m-price-row"><span class="m-lbl">Mua vào</span><span class="m-val-buy">${formatVnd(buy1 * 50)}</span></div>
+                <div class="m-price-row"><span class="m-lbl">Bán ra</span><span class="m-val-sell">${formatVnd(sell1 * 50)}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllViews() {
+      const goldBody = document.getElementById("goldTableBody");
+      const silverBody = document.getElementById("silverTableBody");
+      const goldMobile = document.getElementById("goldMobileCards");
+      const silverMobile = document.getElementById("silverMobileCards");
+
+      document.getElementById("lastUpdated").textContent = state.updatedAt || "--";
+      document.getElementById("feedUrlInput").value = state.feedUrl || "";
+      document.getElementById("budgetInput").value = (Number(state.calcBudget) || 0).toLocaleString("vi-VN");
+
+      goldBody.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        const buy1 = Number(b.goldBuy1Chi) || 0;
+        const sell1 = Number(b.goldSell1Chi) || 0;
+        return `
+          <tr>
+            <td class="brand-tag">${b.name}</td>
+            <td class="prod-name">${b.goldName}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 0.1)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 0.1)}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 0.5)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 0.5)}</td>
+            <td class="num price-buy">${formatVnd(buy1)}</td>
+            <td class="num price-sell">${formatVnd(sell1)}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 10)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 10)}</td>
+            <td><a href="${b.goldUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;">Xem trang</a></td>
+          </tr>
+        `;
+      }).join("");
+
+      goldMobile.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        return buildGoldMobileCardHtml(b.name, b.goldName, b.goldUrl, Number(b.goldBuy1Chi) || 0, Number(b.goldSell1Chi) || 0);
+      }).join("");
+
+      silverBody.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        const buy1 = Number(b.silverBuy1Chi) || 0;
+        const sell1 = Number(b.silverSell1Chi) || 0;
+        return `
+          <tr>
+            <td class="brand-tag">${b.name}</td>
+            <td class="prod-name">${b.silverName}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 0.1)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 0.1)}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 0.5)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 0.5)}</td>
+            <td class="num price-buy">${formatVnd(buy1)}</td>
+            <td class="num price-sell">${formatVnd(sell1)}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 10)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 10)}</td>
+            <td class="num price-buy">${formatVnd(buy1 * 50)}</td>
+            <td class="num price-sell">${formatVnd(sell1 * 50)}</td>
+            <td><a href="${b.silverUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;">Xem trang</a></td>
+          </tr>
+        `;
+      }).join("");
+
+      silverMobile.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        return buildSilverMobileCardHtml(b.name, b.silverName, b.silverUrl, Number(b.silverBuy1Chi) || 0, Number(b.silverSell1Chi) || 0);
+      }).join("");
+
+      renderCalculator();
+    }
+
+    function renderQuickEdit() {
+      const grid = document.getElementById("quickEditGrid");
+      grid.innerHTML = BRAND_KEYS.map((k) => {
+        const b = state.brands[k];
+        return `
+          <div class="brand-card">
+            <h4>${b.name}</h4>
+            <div class="field"><label>Vàng 9999 (1 chỉ - Mua)</label><input type="number" step="1000" id="edit_${k}_gb" value="${b.goldBuy1Chi}"></div>
+            <div class="field"><label>Vàng 9999 (1 chỉ - Bán)</label><input type="number" step="1000" id="edit_${k}_gs" value="${b.goldSell1Chi}"></div>
+            <div class="field"><label>Bạc (1 chỉ - Mua)</label><input type="number" step="100" id="edit_${k}_sb" value="${b.silverBuy1Chi}"></div>
+            <div class="field"><label>Bạc (1 chỉ - Bán)</label><input type="number" step="100" id="edit_${k}_ss" value="${b.silverSell1Chi}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function fetchExternalFeedIfConfigured() {
+      const feedStatus = document.getElementById("feedStatus");
+      if (!state.feedUrl) {
+        renderAllViews();
+        feedStatus.textContent = "Chưa gắn URL Cloudflare Worker — hãy dán URL Worker vào ô trên hoặc biến DEFAULT_FEED_URL để tự động kéo giá trực tuyến.";
+        return;
+      }
+
+      if (!navigator.onLine) {
+        feedStatus.textContent = "Thiết bị đang mất mạng — tạm hiển thị giá lưu gần nhất.";
+        return;
+      }
+
+      try {
+        feedStatus.textContent = "Đang đồng bộ giá trực tuyến...";
+        const res = await fetch(state.feedUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (data && data.brands) {
+          for (const k of BRAND_KEYS) {
+            if (data.brands[k]) {
+              state.brands[k] = { ...state.brands[k], ...data.brands[k] };
+            }
+          }
+        }
+        state.updatedAt = data.updatedAt || new Date().toLocaleString("vi-VN");
+        saveState();
+        renderAllViews();
+        renderQuickEdit();
+        feedStatus.textContent = "Đã đồng bộ trực tuyến lúc " + state.updatedAt;
+      } catch (err) {
+        feedStatus.textContent = "Lỗi kết nối nguồn (" + err.message + ") — giữ nguyên giá gần nhất.";
+      }
+    }
+
+    function setupTimer() {
+      if (timerId) clearInterval(timerId);
+      const sec = Number(document.getElementById("intervalSelect").value);
+      const pill = document.getElementById("countdownPill");
+
+      if (!sec) {
+        pill.style.display = "none";
+        return;
+      }
+
+      pill.style.display = "inline-flex";
+      countdown = sec;
+      document.getElementById("countdownText").textContent = countdown + "s";
+
+      timerId = setInterval(() => {
+        countdown--;
+        if (countdown <= 0) {
+          countdown = sec;
+          fetchExternalFeedIfConfigured();
+        }
+        document.getElementById("countdownText").textContent = countdown + "s";
+      }, 1000);
+    }
+
+    // Sự kiện cho công cụ tính tiền
+    document.getElementById("btnCalcGold").addEventListener("click", () => {
+      state.calcMetal = "gold";
+      saveState();
+      renderCalculator();
+    });
+
+    document.getElementById("btnCalcSilver").addEventListener("click", () => {
+      state.calcMetal = "silver";
+      saveState();
+      renderCalculator();
+    });
+
+    const budgetInput = document.getElementById("budgetInput");
+    budgetInput.addEventListener("input", () => {
+      const val = parseBudgetDigits(budgetInput.value);
+      state.calcBudget = val;
+      budgetInput.value = val ? val.toLocaleString("vi-VN") : "";
+      saveState();
+      renderCalculator();
+    });
+
+    document.querySelectorAll(".chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = Number(btn.getAttribute("data-amt")) || 0;
+        state.calcBudget = amt;
+        budgetInput.value = amt.toLocaleString("vi-VN");
+        saveState();
+        renderCalculator();
+      });
+    });
+
+    document.getElementById("btnRefreshNow").addEventListener("click", () => {
+      fetchExternalFeedIfConfigured();
+      setupTimer();
+    });
+
+    document.getElementById("intervalSelect").addEventListener("change", setupTimer);
+
+    document.getElementById("btnSaveFeed").addEventListener("click", () => {
+      state.feedUrl = document.getElementById("feedUrlInput").value.trim();
+      saveState();
+      fetchExternalFeedIfConfigured();
+    });
+
+    document.getElementById("btnApplyPrices").addEventListener("click", () => {
+      for (const k of BRAND_KEYS) {
+        state.brands[k].goldBuy1Chi = Number(document.getElementById(`edit_${k}_gb`).value) || 0;
+        state.brands[k].goldSell1Chi = Number(document.getElementById(`edit_${k}_gs`).value) || 0;
+        state.brands[k].silverBuy1Chi = Number(document.getElementById(`edit_${k}_sb`).value) || 0;
+        state.brands[k].silverSell1Chi = Number(document.getElementById(`edit_${k}_ss`).value) || 0;
+      }
+      state.updatedAt = new Date().toLocaleString("vi-VN");
+      saveState();
+      renderAllViews();
+      document.getElementById("feedStatus").textContent = "Đã cập nhật thủ công lúc " + state.updatedAt;
+    });
+
+    document.getElementById("btnResetDefault").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      state.updatedAt = new Date().toLocaleString("vi-VN");
+      saveState();
+      renderAllViews();
+      renderQuickEdit();
+      fetchExternalFeedIfConfigured();
+    });
+
+    window.addEventListener("online", fetchExternalFeedIfConfigured);
+
+    renderAllViews();
+    renderQuickEdit();
+    fetchExternalFeedIfConfigured();
+    setupTimer();
+  </script>
+</body>
+</html>
